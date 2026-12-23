@@ -1,0 +1,63 @@
+name: JJVoice
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: jj-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build public snapshot
+        env:
+          SOURCE: ${{ secrets.JJ_API }}
+        run: |
+          mkdir public
+          cp index.html star.jpg public/
+          python3 - <<'PY'
+          import os, time, json, re, urllib.request, pathlib
+          def clean(d):
+              if d=={'blocked':True}: return d
+              final=d['finalized']
+              state=d['status']
+              assert type(final) is bool and (not final or (state=='closed' and not d['delayed']))
+              t=d['checked']
+              late=d['delayed']
+              assert state in ('pending','closed','open') and type(late) is bool
+              assert type(t) is int and 0<t<=time.time()*1000+300000
+              url=''
+              if state=='open':
+                  url=d['url']
+                  assert re.fullmatch(r'https://docs\.google\.com/forms/d/(e/)?[\w-]+/viewform',url)
+              c=None
+              if state!='pending' and d['counts'] is not None:
+                  c={k:d['counts'][k] for k in ('n','yes','attend')}
+                  assert all(type(v) is int and 0<=v<=c['n'] for v in c.values()) and c['n']>=10
+              return dict(finalized=final,status=state,checked=t,delayed=late,url=url,counts=c)
+          try:
+              src=os.environ['SOURCE'].strip()
+              assert re.fullmatch(r'https://script\.google\.com/macros/s/[\w-]+/exec',src)
+              with urllib.request.urlopen(src,timeout=25) as response:
+                  data=clean(json.loads(response.read(8192)))
+          except Exception:
+              raise SystemExit('Check JJ_API and Apps Script. Keeping previous deployment.')
+          pathlib.Path('public/summary.json').write_text(json.dumps(data))
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+          retention-days: 1
+      - uses: actions/deploy-pages@v4
