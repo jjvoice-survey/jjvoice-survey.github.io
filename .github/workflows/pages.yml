@@ -30,31 +30,58 @@ jobs:
           python3 - <<'PY'
           import os, time, json, re, urllib.request, pathlib
           def clean(d):
-              if d=={'blocked':True}: return d
+              if type(d) is not dict: raise ValueError()
+              if 'blocked' in d:
+                  if d['blocked'] is True: return {'blocked':True}
+                  raise ValueError()
               final=d['finalized']
               state=d['status']
-              assert type(final) is bool and (not final or (state=='closed' and not d['delayed']))
+              if not (type(final) is bool and (not final or (state=='closed' and not d['delayed']))): raise ValueError()
               t=d['checked']
               late=d['delayed']
-              assert state in ('pending','closed','open') and type(late) is bool
-              assert type(t) is int and 0<t<=time.time()*1000+300000
+              if not (state in ('pending','closed','open') and type(late) is bool): raise ValueError()
+              if not (type(t) is int and 0<t<=time.time()*1000+300000): raise ValueError()
               url=''
               if state=='open':
                   url=d['url']
-                  assert re.fullmatch(r'https://docs\.google\.com/forms/d/(e/)?[\w-]+/viewform',url)
+                  if not (re.fullmatch(r'https://docs\.google\.com/forms/d/(e/)?[\w-]+/viewform',url)): raise ValueError()
               c=None
-              if state!='pending' and d['counts'] is not None:
+              if state!='open' and d['url']!='': raise ValueError()
+              if state=='pending' and d['counts'] is not None: raise ValueError()
+              if d['counts'] is not None:
                   c={k:d['counts'][k] for k in ('n','yes','attend')}
-                  assert all(type(v) is int and 0<=v<=c['n'] for v in c.values()) and c['n']>=10
+                  if not (all(type(v) is int and 0<=v<=c['n'] for v in c.values()) and 10<=c['n']<=9007199254740991): raise ValueError()
               return dict(finalized=final,status=state,checked=t,delayed=late,url=url,counts=c)
           try:
               src=os.environ['SOURCE'].strip()
-              assert re.fullmatch(r'https://script\.google\.com/macros/s/[\w-]+/exec',src)
-              with urllib.request.urlopen(src,timeout=25) as response:
-                  data=clean(json.loads(response.read(8192)))
+              if not (re.fullmatch(r'https://script\.google\.com/macros/s/[\w-]+/exec',src)): raise ValueError()
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(src,timeout=20) as response:
+                          raw=response.read(8193)
+                      if len(raw)>8192: raise ValueError()
+                      data=clean(json.loads(raw))
+                      break
+                  except Exception:
+                      if attempt==2: raise
+                      time.sleep(3*(attempt+1))
           except Exception:
               raise SystemExit('Check JJ_API and Apps Script. Keeping previous deployment.')
-          pathlib.Path('public/summary.json').write_text(json.dumps(data))
+          data['built']=int(time.time()*1000)
+          body=json.dumps(data,allow_nan=False).replace('<',chr(92)+'u003c')
+          root=pathlib.Path('public')
+          (root/'summary.json').write_text(body)
+          page=root/'index.html'
+          html=page.read_text()
+          marker='/*JJ_SNAPSHOT*/null'
+          if html.count(marker)==1:
+              page.write_text(html.replace(marker,body))
+          elif 'JJ_SNAPSHOT' in html:
+              raise SystemExit('Check snapshot marker')
+          state=data.get('status','blocked')
+          print('Public state:',state,'checked:',data.get('checked'), 'built:',data['built'])
+          if data.get('delayed'): print('::warning::Check Apps Script syncCounts')
+          if data.get('blocked'): print('::warning::Survey blocked. Review form settings.')
           PY
       - uses: actions/upload-pages-artifact@v4
         with:
