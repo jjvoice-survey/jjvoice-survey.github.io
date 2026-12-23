@@ -7,18 +7,15 @@ on:
     - cron: '4,14,24,34,44,54 * * * *'
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: jj-pages
   cancel-in-progress: false
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 8
-    environment: github-pages
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Build public snapshot
@@ -83,8 +80,17 @@ jobs:
           if data.get('delayed'): print('::warning::Check Apps Script syncCounts')
           if data.get('blocked'): print('::warning::Survey blocked. Review form settings.')
           PY
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: public
           retention-days: 1
-      - uses: actions/deploy-pages@v4
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v5.0.1
