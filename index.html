@@ -49,9 +49,9 @@ footer{flex-direction:column;gap:5px}
 </style>
 
 <div id="photoWarn" hidden style="text-align:center;font-size:13px;color:#cceaff">스타센터 사진을 불러오지 못했습니다.</div><div class="hero"><div class="campus" aria-hidden="true"><img alt="" fetchpriority="high" src="./star.jpg" onerror="this.hidden=true;document.getElementById('photoWarn').hidden=false"></div><header><strong><img src="https://jj.ac.kr/_res/jj/jj/img/common/img-footer-logo.png" alt="전주대학교" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src=this.src.replace('://jj.', '://www.jj.')}else{this.replaceWith('전주대학교')}"><em>학우 의견함</em></strong><b>비공식 학생 조사</b></header>
-<section><article><b>학생총회 사전 수요조사 · 2문항</b><h1>학생총회 개최,<br><span>어떻게 생각하세요?</span></h1><p class="intro"><span>학내 현안을 함께 논의할</span> <span>자리에 대한 수요를 알아봅니다.</span><br><span>총회 개최에 대한 찬반과</span> <span>현장 참석 의향만 묻습니다.</span></p><button id="start" disabled>설문 준비 중</button><p id="notice" role="status">설문이 열리면 여기에서 참여할 수 있습니다.</p><noscript>집계를 보려면 JavaScript를 허용해 주세요.</noscript></article>
-<div class="ring" style="--n:64%"><canvas aria-hidden="true"></canvas><div class="core"><small>전체 응답</small><strong id="num" class="idle">준비 중</strong><span id="total">집계 전</span></div></div></section></div>
-<p id="empty">찬반 비율과 현장 참석 의향은 응답이&nbsp;10건 이상 모이면 공개합니다.</p><div id="results" hidden><div style="height:9px;border-radius:9px;background:#ff5269;overflow:hidden"><div id="bar" style="height:100%;background:#439aff;transition:width .6s"></div></div><div class="stats"><div>전체 응답<strong id="all"></strong></div><div><span style="color:#83bdff">● 찬성</span><strong id="hope"></strong></div><div><span style="color:#ff8996">● 반대</span><strong id="rate"></strong></div></div><div class="breakdown"><div><h2>현장 참석 의향</h2><div class="track" id="segments"></div><div id="rows"></div></div>
+<section><article><b>학생총회 사전 수요조사 · 2문항</b><h1>학생총회 개최,<br><span>어떻게 생각하세요?</span></h1><p class="intro"><span>학내 현안을 함께 논의할</span> <span>자리에 대한 수요를 알아봅니다.</span><br><span>총회 개최에 대한 찬반과</span> <span>현장 참석 의향만 묻습니다.</span></p><button id="start" disabled>설문 확인 중</button><p id="notice" role="status">설문 상태를 확인하고 있습니다.</p><noscript>집계를 보려면 JavaScript를 허용해 주세요.</noscript></article>
+<div class="ring" style="--n:64%"><canvas aria-hidden="true"></canvas><div class="core"><small>공개 응답</small><strong id="num" class="idle">확인 중</strong><span id="total">집계 전</span></div></div></section></div>
+<p id="empty">찬반 비율과 현장 참석 의향은 응답이&nbsp;10건 이상 모이면 공개합니다.</p><div id="results" hidden><div style="height:9px;border-radius:9px;background:#ff5269;overflow:hidden"><div id="bar" style="height:100%;background:#439aff;transition:width .6s"></div></div><div class="stats"><div>공개 응답<strong id="all"></strong></div><div><span style="color:#83bdff">● 찬성</span><strong id="hope"></strong></div><div><span style="color:#ff8996">● 반대</span><strong id="rate"></strong></div></div><div class="breakdown"><div><h2>현장 참석 의향</h2><div class="track" id="segments"></div><div id="rows"></div></div>
 <div><h2>개회 정족수 참고 지표</h2><strong id="compare"></strong><div class="track"><i id="progress" style="--tone:#60e3c9"></i></div><p id="caption"></p><p>참석 의향은 실제 출석과 다릅니다.<br>이 비율로 개회 여부를 판단할 수 없습니다.</p></div></div></div>
 <aside><b>참고 기준 881명은 어떻게 계산했나요?</b>
 <p>전주대학교 홈페이지에서 확인한 학부 재학생&nbsp;8,802명에 회칙&nbsp;제12조의 개회 기준인 10%를 적용해 소수점 이하를 올렸습니다.<br>(2026. 12. 24. 확인)</p>
@@ -59,7 +59,7 @@ footer{flex-direction:column;gap:5px}
 <p id="links"><a href="https://www.jj.ac.kr/jj/introduction/stat.do">재학생 현황 ↗</a><a href="https://jj.ac.kr/jj/campuslife/union02.do?articleNo=519793&amp;attachNo=247639&amp;mode=download">학생자치기구 회칙 PDF ↗</a></p></aside>
 <details><summary>이 결과는 어떻게 해석해야 하나요?</summary><p>Google 계정당 한 번 참여할 수 있습니다.<br>재학 여부와 여러 계정을 이용한 중복 참여를 확인할 수 없어 응답 건수로 표시합니다.<br>각 비율은 공개된 전체 응답을 기준으로 합니다.<br>일정이 정해지기 전의 참석 의향은 달라질 수 있습니다.</p></details>
 <details><summary>누가 운영하고, 결과는 어디에 쓰나요?</summary><p>전주대 학우가 진행하는 비공식 수요조사입니다.<br>학교 및 총학생회와 독립적으로 운영하며, 학생대표자에게 총회 개최 검토를 건의할 때 참고자료로 사용할 수 있습니다.<br>공식 연서나 전체 학생의 대표 의견으로 간주하지 않습니다.</p></details>
-<details><summary>어떤 정보가 공개되나요?</summary><p>설문에는 Google 로그인이 필요하며 이름·학번·이메일 주소를 수집하지 않도록 설정합니다.<br>운영자는 개별 답변과 제출 시각을 볼 수 있습니다.<br>사이트는 문항별 합계와 비율만 보여 줍니다.</p><p>새 응답이&nbsp;10건 이상 쌓이면 집계를 갱신합니다.<br>사이트에는 약 10분 간격으로 반영하며 지연될 수 있습니다.<br>마감 후에도 마지막 소수 응답은 공개 집계에서 빠질 수 있습니다.<br>학교 로고는 전주대학교 사이트에서 불러옵니다.</p></details>
+<details><summary>어떤 정보가 공개되나요?</summary><p>설문에는 Google 로그인이 필요하며 이름·학번·이메일 주소를 수집하지 않도록 설정합니다.<br>운영자는 개별 답변과 제출 시각을 볼 수 있습니다.<br>사이트는 문항별 합계와 비율만 보여 줍니다.</p><p>새 응답이&nbsp;10건 이상 쌓이면 집계를 갱신합니다.<br>10분마다 갱신을 요청하며 실제 반영 시각은 달라질 수 있습니다.<br>마감 후에도 마지막 소수 응답은 공개 집계에서 빠질 수 있습니다.<br>학교 로고는 전주대학교 사이트에서 불러옵니다.</p></details>
 <footer>JJ Voice · 전주대 학우 의견함<a href="mailto:jjvoice.survey@gmail.com">jjvoice.survey@gmail.com</a></footer><p class="credit">배경 사진 · <a href="https://commons.wikimedia.org/wiki/File:Jeonju_university_star_center.jpg">전주대학교 스타센터, 강주</a><span class="sep"> · </span><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a><span class="sep"> · </span>크기 축소, 화면 비율에 맞춰 자르기 및 색조 조정</p>
 <script>const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let frame;
@@ -94,7 +94,7 @@ function draw({n,yes:a,attend}){
  el('total').textContent='찬성 '+p+'% · 반대 '+q+'%';
  el('all').textContent=fmt(n)+'건';el('hope').textContent=fmt(a)+'건';el('rate').textContent=fmt(n-a)+'건';
  el('segments').innerHTML=counts.map((v,i)=>'<i style="--tone:'+colors[i]+';width:'+100*v/n+'%"></i>').join('');
- el('rows').innerHTML=counts.map((v,i)=>'<div class="row" style="--tone:'+colors[i]+'">'+titles[i]+'<b>'+fmt(v)+'건</b><em>'+Math.round(1000*v/n)/10+'%</em></div>').join('');
+ el('rows').innerHTML=counts.map((v,i)=>'<div class="row" style="--tone:'+colors[i]+'">'+titles[i]+'<b>'+fmt(v)+'건</b><em>'+(i?1000-Math.round(1000*attend/n):Math.round(1000*attend/n))/10+'%</em></div>').join('');
  const pct=Math.round(attend*1000/881)/10;
  el('compare').textContent=pct+'%';el('progress').style.width=Math.min(100,pct)+'%';
  el('caption').textContent='참석 의향 '+fmt(attend)+'건 / 참고 기준 881명';
@@ -109,7 +109,23 @@ const btn=el('start');
 function button(label,url){
  btn.textContent=label;btn.disabled=!url;btn.onclick=url?()=>window.open(url,'_blank','noopener,noreferrer'):null
 }
-let recent=null;
+const initial=/*JJ_SNAPSHOT*/null;
+let recent=null,blockedAt=0;
+function accept(d){
+ if(!d || typeof d!=='object')throw Error();
+ const built=d.built;
+ if(!Number.isSafeInteger(built)||built<=0||built>Date.now()+300000)throw Error();
+ if(d.blocked===true){
+  blockedAt=Math.max(blockedAt,built,recent?.built||0);
+  render(d);return
+ }
+ if('blocked' in d||built<=blockedAt)throw Error();
+ if(recent && (built<recent.built || d.checked<recent.checked ||
+    (recent.finalized&&!d.finalized)))throw Error();
+ if(typeof d.finalized!=='boolean'||(d.status!=='open'&&d.url!=='')||
+    (d.status==='pending'&&d.counts!==null)||typeof d.url!=='string')throw Error();
+ render(d)
+}
 const emptyMessage=el('empty').textContent;
 function render(d,offline=false){
  if(d.blocked===true){
@@ -127,6 +143,7 @@ function render(d,offline=false){
  recent=d;
  el('empty').textContent=emptyMessage;
  const stamp=new Date(d.checked).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Seoul'})+' KST';
+ if(d.status==='pending'&&late){button('다시 확인');btn.disabled=false;btn.onclick=refresh;idle('확인 중','갱신 필요');el('notice').textContent='설문 상태 확인이 지연되고 있습니다.';return}
  if(d.status==='pending'){button('설문 준비 중');idle('준비 중','집계 전');el('notice').textContent='아직 설문이 열리지 않았습니다.';return}
  if(d.status==='closed')button('설문 마감');
  else if(stale){button('다시 확인');btn.disabled=false;btn.onclick=refresh}
@@ -140,9 +157,10 @@ async function refresh(){
  if(busy||document.hidden)return;
  busy=true;const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
  try{
- const res=await fetch(API,{cache:'no-store',credentials:'omit',signal:ctrl.signal});
- if(!res.ok)throw Error();render(await res.json())
+ const res=await fetch(API+'?v=42-'+Math.floor(Date.now()/300000),{cache:'no-store',credentials:'omit',signal:ctrl.signal});
+ if(!res.ok)throw Error();accept(await res.json())
  }catch{
+ if(blockedAt&&!recent)return;
  if(recent){render(recent,true);return}
  el('empty').textContent='집계 연결을 확인하고 있습니다.';
  button('다시 확인');btn.disabled=false;btn.onclick=refresh;idle('집계 대기','집계 미표시');
@@ -150,5 +168,6 @@ async function refresh(){
  }finally{clearTimeout(timer);busy=false}
 }
 paint(0,0);
+if(initial)try{accept(initial)}catch{}
 refresh();setInterval(refresh,300000);document.addEventListener('visibilitychange',refresh)
 </script></html>
